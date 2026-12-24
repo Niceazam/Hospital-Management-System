@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Management | CarePoint</title>
+    <link rel="stylesheet" th:href="@{/css/appointments.css}">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <h2>CarePoint</h2>
+        <p class="sidebar-subtitle">Hospital Management</p>
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/patients">Patients</a>
+            <a href="/doctors">Doctors</a>
+            <a href="/appointments" class="active">Appointments</a>
+            <a href="/billings">Billing</a>
+        </nav>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Appointment Management</h1>
+                <p>Book and manage hospital appointments</p>
+            </div>
+        </header>
+
+        <section id="bookingSection" class="form-card hidden">
+            <h2>Book New Appointment</h2>
+            <form id="bookingForm">
+                <div class="form-grid">
+                    <div>
+                        <label for="doctorId">Select Doctor</label>
+                        <select id="doctorId" required>
+                            <option value="">Loading doctors...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="appointmentDate">Appointment Date</label>
+                        <input id="appointmentDate" type="date" required>
+                    </div>
+                    <div>
+                        <label for="appointmentTime">Appointment Time</label>
+                        <input id="appointmentTime" type="time" required>
+                    </div>
+                    <div>
+                        <label for="reason">Reason</label>
+                        <input id="reason" type="text" required
+                               placeholder="Enter reason for appointment">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Book Appointment</button>
+                    <button type="button" id="cancelBookingBtn"
+                            class="secondary-btn">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="editSection" class="form-card hidden">
+            <h2>Update Appointment</h2>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+
+                <div class="form-grid">
+                    <div>
+                        <label for="editDoctorId">Doctor</label>
+                        <select id="editDoctorId" required></select>
+                    </div>
+                    <div>
+                        <label for="editDate">Appointment Date</label>
+                        <input id="editDate" type="date" required>
+                    </div>
+                    <div>
+                        <label for="editTime">Appointment Time</label>
+                        <input id="editTime" type="time" required>
+                    </div>
+                    <div>
+                        <label for="editReason">Reason</label>
+                        <input id="editReason" type="text" required>
+                    </div>
+                    <div>
+                        <label for="editStatus">Status</label>
+                        <select id="editStatus" required>
+                            <option value="BOOKED">BOOKED</option>
+                            <option value="CONFIRMED">CONFIRMED</option>
+                            <option value="COMPLETED">COMPLETED</option>
+                            <option value="CANCELLED">CANCELLED</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Update Appointment</button>
+                    <button type="button" id="cancelEditBtn"
+                            class="secondary-btn">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="toolbar">
+           <div class="search-area">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search patient, doctor or reason..."
+    >
+
+    <select id="statusSearch">
+        <option value="">All Statuses</option>
+        <option value="BOOKED">BOOKED</option>
+        <option value="CONFIRMED">CONFIRMED</option>
+        <option value="COMPLETED">COMPLETED</option>
+        <option value="CANCELLED">CANCELLED</option>
+    </select>
+
+    <button id="searchBtn">Search</button>
+
+    <button id="resetBtn" class="secondary-btn">Show All</button>
+
+</div>
+            <button id="bookBtn" class="primary-btn hidden">
+                + Book Appointment
+            </button>
+        </section>
+
+        <p id="message" class="message"></p>
+
+        <section class="table-card">
+            <div class="table-heading">
+                <h2>Appointments List</h2>
+                <span id="appointmentCount">Loading...</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="appointmentTableBody">
+                    <tr><td colspan="8">Loading appointments...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button id="prevBtn" class="secondary-btn">Previous</button>
+                <span id="pageInfo">Page 1</span>
+                <button id="nextBtn" class="secondary-btn">Next</button>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script th:src="@{/js/appointments.js}"></script>
+</body>
+</html>

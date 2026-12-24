@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescriptions | CarePoint</title>
+    <link rel="stylesheet" href="/css/prescriptions.css">
+</head>
+<body>
+
+<header class="topbar">
+    <h2>CarePoint</h2>
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/patients">Patients</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/billings">Billings</a>
+        <a href="/medical-records">Medical Records</a>
+        <a class="active" href="/prescriptions">Prescriptions</a>
+    </nav>
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+</header>
+
+<main class="container">
+    <div class="page-heading">
+        <div>
+            <h1>Prescription Management</h1>
+            <p>Create and manage patient prescriptions.</p>
+        </div>
+        <button id="addPrescriptionBtn" class="primary-btn">
+            + Add Prescription
+        </button>
+    </div>
+
+    <section class="summary-card">
+        <span>Total Prescriptions</span>
+        <h2 id="totalPrescriptions">0</h2>
+    </section>
+
+    <section id="formSection" class="form-card hidden">
+        <h2 id="formTitle">Add Prescription</h2>
+
+        <form id="prescriptionForm">
+            <input type="hidden" id="prescriptionId">
+
+            <div class="form-grid">
+                <div>
+                    <label for="patientId">Patient</label>
+                    <select id="patientId" required>
+                        <option value="">Select Patient</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="doctorId">Doctor</label>
+                    <select id="doctorId" required>
+                        <option value="">Select Doctor</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="medicineName">Medicine Name</label>
+                    <input type="text" id="medicineName"
+                           placeholder="Enter medicine name" required>
+                </div>
+
+                <div>
+                    <label for="dosage">Dosage</label>
+                    <input type="text" id="dosage"
+                           placeholder="Example: 500mg" required>
+                </div>
+
+                <div>
+                    <label for="frequency">Frequency</label>
+                    <input type="text" id="frequency"
+                           placeholder="Example: Twice a day" required>
+                </div>
+
+                <div>
+                    <label for="duration">Duration</label>
+                    <input type="text" id="duration"
+                           placeholder="Example: 5 days" required>
+                </div>
+
+                <div>
+                    <label for="prescriptionDate">Prescription Date</label>
+                    <input type="date" id="prescriptionDate" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="primary-btn">Save Prescription</button>
+                <button type="button" id="cancelBtn" class="secondary-btn">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="table-card">
+        <div class="table-heading">
+            <h2>Prescriptions List</h2>
+            <input type="search" id="searchInput"
+                   placeholder="Search prescriptions...">
+        </div>
+
+        <p id="message"></p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Medicine</th>
+                        <th>Dosage</th>
+                        <th>Frequency</th>
+                        <th>Duration</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="prescriptionTableBody">
+                    <tr>
+                        <td colspan="9">Loading prescriptions...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="/js/prescriptions.js"></script>
+</body>
+</html>

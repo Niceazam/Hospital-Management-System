@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint | Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">✚</span>
+            <span>CarePoint</span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+
+            <a href="/dashboard" class="nav-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="/swagger-ui/index.html" class="nav-item">
+                <span>♙</span> API Documentation
+            </a>
+
+            <a href="/patients" class="nav-item">
+                <span>♙</span> Patients
+            </a>
+
+            <a href="/doctors" class="nav-item">
+                <span>⚕</span> Doctors
+            </a>
+
+            <a href="/appointments" class="nav-item">
+                <span>▣</span> Appointments
+            </a>
+
+            <a href="/billings" class="nav-item">
+                <span>₹</span> Billing
+            </a>
+
+            <a href="/medical-records" class="nav-item">
+                <span>▧</span> Medical Records
+            </a>
+
+            <a href="/prescriptions" class="nav-item">
+                <span>▤</span> Prescriptions
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button id="logoutButton" class="logout-button">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome to your hospital management system.</p>
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="profile-icon" id="profileInitial">U</div>
+
+                <div>
+                    <strong id="profileName">User</strong>
+                    <small id="profileRole">User Panel</small>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+
+            <div>
+                <p>HOSPITAL OVERVIEW</p>
+                <h1>Welcome to CarePoint!</h1>
+                <span>Manage your hospital operations from one place.</span>
+            </div>
+
+            <div class="banner-icon">✚</div>
+
+        </section>
+
+        <!-- Admin Notice -->
+        <div id="roleNotice"
+             class="status-message"
+             style="display: none;">
+
+            Hospital statistics are available only to administrators.
+
+        </div>
+
+        <!-- ADMIN DASHBOARD -->
+        <section class="statistics-section" id="statisticsSection">
+
+            <div class="section-heading">
+
+                <h2>Hospital Statistics</h2>
+
+                <button id="refreshButton" class="refresh-button">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <div id="loadingMessage" class="status-message">
+                Loading dashboard statistics...
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon patients">♙</div>
+
+                    <p>Total Patients</p>
+
+                    <h2 id="totalPatients">--</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon doctors">⚕</div>
+
+                    <p>Total Doctors</p>
+
+                    <h2 id="totalDoctors">--</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon appointments">▣</div>
+
+                    <p>Total Appointments</p>
+
+                    <h2 id="totalAppointments">--</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon prescriptions">▤</div>
+
+                    <p>Total Prescriptions</p>
+
+                    <h2 id="totalPrescriptions">--</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon records">▧</div>
+
+                    <p>Medical Records</p>
+
+                    <h2 id="totalMedicalRecords">--</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon revenue">₹</div>
+
+                    <p>Total Revenue</p>
+
+                    <h2 id="totalRevenue">--</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon pending">◷</div>
+
+                    <p>Pending Bills</p>
+
+                    <h2 id="pendingBills">--</h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DOCTOR DASHBOARD -->
+        <section id="doctorDashboard" style="display: none;">
+
+            <div class="section-heading">
+
+                <h2>My Appointments</h2>
+
+                <button id="refreshDoctorAppointments"
+                        class="refresh-button">
+
+                    ↻ Refresh
+
+                </button>
+
+            </div>
+
+            <div id="doctorLoadingMessage" class="status-message">
+                Loading your appointments...
+            </div>
+
+            <div id="doctorErrorMessage" class="error-message"></div>
+
+            <!-- Doctor Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon appointments">▣</div>
+
+                    <p>Total Appointments</p>
+
+                    <h2 id="doctorTotalAppointments">0</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon doctors">✓</div>
+
+                    <p>Booked Appointments</p>
+
+                    <h2 id="doctorBookedAppointments">0</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon pending">✕</div>
+
+                    <p>Cancelled Appointments</p>
+
+                    <h2 id="doctorCancelledAppointments">0</h2>
+
+                </div>
+
+            </div>
+
+            <!-- Appointment Table -->
+            <div class="section-heading">
+
+                <h2>Appointment Details</h2>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient Name</th>
+                            <th>Patient Email</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="doctorAppointmentsBody">
+
+                        <tr>
+
+                            <td colspan="7">
+                                Your appointments will appear here.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            © 2026 CarePoint Hospital Management System
+        </footer>
+
+    </main>
+
+</div>
+
+<script th:src="@{/js/dashboard.js}"></script>
+
+</body>
+</html>

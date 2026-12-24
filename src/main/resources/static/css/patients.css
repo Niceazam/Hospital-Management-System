@@ -1,0 +1,304 @@
+
+.patient-summary {
+    background: linear-gradient(120deg, #123c69, #087e8b);
+    color: white;
+    padding: 25px 30px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.patient-summary p {
+    color: #b9f0ee;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.patient-summary h1 {
+    font-size: 34px;
+    margin-bottom: 5px;
+}
+
+.patient-summary span {
+    font-size: 13px;
+    color: #e0f1f5;
+}
+
+.patient-summary-icon {
+    font-size: 55px;
+    padding-right: 20px;
+}
+
+.patient-panel {
+    background: white;
+    border: 1px solid #edf0f5;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(30, 50, 80, 0.04);
+}
+
+.patient-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.patient-toolbar h2 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.patient-toolbar p {
+    color: #8995a6;
+    font-size: 13px;
+}
+
+.add-button,
+.search-button,
+.save-button {
+    background: #087e8b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-button:hover,
+.search-button:hover,
+.save-button:hover {
+    background: #066570;
+}
+
+.search-toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.search-toolbar input {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 13px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    outline: none;
+}
+
+.search-toolbar input:focus,
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #087e8b;
+}
+
+.reset-button {
+    background: #edf2f7;
+    color: #44546a;
+    border: none;
+    border-radius: 7px;
+    padding: 0 15px;
+    cursor: pointer;
+}
+
+.patient-message {
+    display: none;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.patient-message.success {
+    display: block;
+    background: #eaf8ef;
+    color: #18743a;
+}
+
+.patient-message.error {
+    display: block;
+    background: #fff0f0;
+    color: #b42318;
+}
+
+.patient-form-container {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.form-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.form-title h3 {
+    font-size: 18px;
+}
+
+.form-title button {
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+    color: #718096;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.cancel-button {
+    background: #e9eef4;
+    color: #44546a;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 17px;
+    cursor: pointer;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+thead {
+    background: #f3f7fa;
+}
+
+th {
+    color: #526277;
+    font-size: 12px;
+    text-align: left;
+    padding: 14px 12px;
+}
+
+td {
+    border-bottom: 1px solid #edf0f5;
+    padding: 14px 12px;
+    font-size: 13px;
+    color: #526277;
+}
+
+tbody tr:hover {
+    background: #f8fbfd;
+}
+
+.empty-row {
+    text-align: center;
+    padding: 30px;
+    color: #8995a6;
+}
+
+.action-button {
+    border: none;
+    border-radius: 5px;
+    padding: 7px 10px;
+    margin-right: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.edit-button {
+    background: #e7f1ff;
+    color: #2874c7;
+}
+
+.delete-button {
+    background: #fff0f0;
+    color: #d65353;
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 22px;
+    color: #718096;
+    font-size: 13px;
+}
+
+.pagination button {
+    background: white;
+    border: 1px solid #dce3ed;
+    border-radius: 6px;
+    padding: 9px 13px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+    .patient-panel {
+        padding: 15px;
+    }
+
+    .patient-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .search-toolbar input {
+        flex-basis: 100%;
+    }
+
+    .patient-summary-icon {
+        display: none;
+    }
+}

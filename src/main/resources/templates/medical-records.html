@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records | Hospital Management</title>
+    <link rel="stylesheet" th:href="@{/css/medical-records.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div>
+            <h1>Medical Records Management</h1>
+            <p>Manage and view patient medical history</p>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+    </header>
+
+    <nav class="navigation">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/patients">Patients</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/billings">Billings</a>
+        <a href="/medical-records" class="active">Medical Records</a>
+    </nav>
+
+    <main>
+
+        <section class="summary">
+            <div class="summary-card">
+                <h3>Total Medical Records</h3>
+                <p id="totalRecords">0</p>
+            </div>
+        </section>
+
+        <section id="recordFormSection" class="form-section">
+            <h2 id="formTitle">Add Medical Record</h2>
+
+            <form id="medicalRecordForm">
+
+                <input type="hidden" id="recordId">
+
+                <div class="form-grid">
+
+                    <div class="form-group" id="patientGroup">
+                        <label for="patientId">Select Patient</label>
+                        <select id="patientId" required>
+                            <option value="">Select Patient</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="diagnosis">Diagnosis</label>
+                        <input type="text" id="diagnosis"
+                               placeholder="Enter diagnosis" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="treatment">Treatment</label>
+                        <input type="text" id="treatment"
+                               placeholder="Enter treatment" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prescription">Prescription</label>
+                        <input type="text" id="prescription"
+                               placeholder="Enter prescription" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recordDate">Record Date</label>
+                        <input type="date" id="recordDate" required>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" id="saveBtn">Save Record</button>
+                    <button type="button" id="cancelBtn" class="cancel-btn">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="records-section">
+
+            <div class="section-header">
+                <h2>Medical Records</h2>
+                <input type="text" id="searchInput"
+                       placeholder="Search records...">
+            </div>
+
+            <p id="message"></p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Diagnosis</th>
+                            <th>Treatment</th>
+                            <th>Prescription</th>
+                            <th>Record Date</th>
+                            <th id="actionHeader">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recordsTableBody">
+                        <tr>
+                            <td colspan="7">Loading records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button id="previousBtn">Previous</button>
+                <span id="pageInfo">Page 1</span>
+                <button id="nextBtn">Next</button>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script th:src="@{/js/medical-records.js}"></script>
+
+</body>
+</html>

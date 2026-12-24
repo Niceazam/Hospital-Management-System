@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint | Patient Management</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/patients.css}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">✚</span>
+            <span>CarePoint</span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="/dashboard" class="nav-item">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="/patients" class="nav-item active">
+                <span>♙</span> Patients
+            </a>
+
+            <a href="/swagger-ui/index.html" class="nav-item">
+                <span>▤</span> API Documentation
+            </a>
+            <a href="/doctors">Doctors</a>
+            <a href="/appointments">Appointments</a>
+            <a href="/billings">Billing</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutButton" class="logout-button">
+                ↪ Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Patient Management</h2>
+                <p>Manage and view hospital patient records.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-icon">P</div>
+                <div>
+                    <strong>Patient Records</strong>
+                    <small>CarePoint Hospital</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="patient-summary">
+            <div>
+                <p>TOTAL PATIENTS</p>
+                <h1 id="patientCount">0</h1>
+                <span>Registered patients</span>
+            </div>
+
+            <div class="patient-summary-icon">♙</div>
+        </section>
+
+        <section class="patient-panel">
+
+            <div class="patient-toolbar">
+
+                <div>
+                    <h2>Patient List</h2>
+                    <p>View, search and manage patient information.</p>
+                </div>
+
+                <button id="addPatientButton" class="add-button">
+                    + Add Patient
+                </button>
+
+            </div>
+
+            <div class="search-toolbar">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search patient by name...">
+
+                <button id="searchButton" class="search-button">
+                    Search
+                </button>
+
+                <button id="resetButton" class="reset-button">
+                    Reset
+                </button>
+
+            </div>
+
+            <div id="message" class="patient-message" role="alert"></div>
+
+            <div id="patientFormContainer" class="patient-form-container" hidden>
+
+                <div class="form-title">
+                    <h3 id="formHeading">Add New Patient</h3>
+                    <button type="button" id="closeFormButton">✕</button>
+                </div>
+
+                <form id="patientForm">
+
+                    <input type="hidden" id="patientId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="patientName">Full Name</label>
+                            <input
+                                type="text"
+                                id="patientName"
+                                placeholder="Enter patient name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientAge">Age</label>
+                            <input
+                                type="number"
+                                id="patientAge"
+                                min="0"
+                                max="120"
+                                placeholder="Enter age"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientGender">Gender</label>
+                            <select id="patientGender" required>
+                                <option value="">Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientEmail">Email</label>
+                            <input
+                                type="email"
+                                id="patientEmail"
+                                placeholder="Enter email"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientPhone">Phone Number</label>
+                            <input
+                                type="text"
+                                id="patientPhone"
+                                placeholder="Enter phone number"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientAddress">Address</label>
+                            <input
+                                type="text"
+                                id="patientAddress"
+                                placeholder="Enter address"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="cancelButton" class="cancel-button">
+                            Cancel
+                        </button>
+
+                        <button type="submit" id="saveButton" class="save-button">
+                            Save Patient
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="patientTableBody">
+                        <tr>
+                            <td colspan="8" class="empty-row">
+                                Loading patients...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="pagination">
+
+                <span id="pageInfo">Page 1</span>
+
+                <div>
+                    <button id="previousButton" disabled>Previous</button>
+                    <button id="nextButton" disabled>Next</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 CarePoint Hospital Management System
+        </footer>
+
+    </main>
+
+</div>
+
+<script th:src="@{/js/patients.js}"></script>
+
+</body>
+</html>

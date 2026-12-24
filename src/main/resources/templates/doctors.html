@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Management | CarePoint</title>
+    <link rel="stylesheet" th:href="@{/css/doctors.css}">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <h2>CarePoint</h2>
+        <p class="sidebar-subtitle">Hospital Management</p>
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/patients">Patients</a>
+            <a href="/doctors" class="active">Doctors</a>
+            <a href="/appointments">Appointments</a>
+            <a href="/billings">Billing</a>
+        </nav>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Doctor Management</h1>
+                <p>View and manage hospital doctors</p>
+            </div>
+        </header>
+
+        <section class="toolbar">
+            <div class="search-area">
+                <input type="text" id="searchInput"
+                       placeholder="Search by specialization...">
+                <button id="searchBtn">Search</button>
+                <button id="resetBtn" class="secondary-btn">Show All</button>
+            </div>
+            <button id="addDoctorBtn" class="primary-btn">+ Add Doctor</button>
+        </section>
+
+        <section id="doctorFormSection" class="form-card hidden">
+            <h2 id="formTitle">Add New Doctor</h2>
+            <form id="doctorForm">
+                <input type="hidden" id="doctorId">
+
+                <div class="form-grid">
+                    <div>
+                        <label for="name">Doctor Name</label>
+                        <input id="name" type="text" required
+                               placeholder="Enter doctor name">
+                    </div>
+                    <div>
+                        <label for="specialization">Specialization</label>
+                        <input id="specialization" type="text" required
+                               placeholder="e.g. Cardiologist">
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input id="email" type="email" required
+                               placeholder="doctor@example.com">
+                    </div>
+                    <div>
+                        <label for="phoneNumber">Phone Number</label>
+                        <input id="phoneNumber" type="text"
+                               placeholder="Enter phone number">
+                    </div>
+                    <div>
+                        <label for="qualification">Qualification</label>
+                        <input id="qualification" type="text"
+                               placeholder="e.g. MBBS, MD">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn" id="saveBtn">
+                        Save Doctor
+                    </button>
+                    <button type="button" id="cancelBtn" class="secondary-btn">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <p id="message" class="message"></p>
+
+        <section class="table-card">
+            <div class="table-heading">
+                <h2>Doctors List</h2>
+                <span id="doctorCount">Loading...</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Specialization</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Qualification</th>
+                        <th id="actionHeading">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="doctorTableBody">
+                    <tr><td colspan="7">Loading doctors...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button id="prevBtn" class="secondary-btn">Previous</button>
+                <span id="pageInfo">Page 1</span>
+                <button id="nextBtn" class="secondary-btn">Next</button>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script th:src="@{/js/doctors.js}"></script>
+</body>
+</html>
