@@ -221,3 +221,10 @@ This project was developed to strengthen practical knowledge of Java backend dev
 ---
 
 **Developed with Java and Spring Boot.**
+---
+
+## 📸 Application Screenshots
+
+### 1. Admin Dashboard
+
+![CarePoint Admin Dashboard](screenshots/admin-dashboard.png)
