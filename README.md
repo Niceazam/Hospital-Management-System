@@ -142,7 +142,7 @@ Never commit actual credentials or secret values to GitHub.
 
 ## 🚀 How to Run the Project
 
-## Prerequisites
+### Prerequisites
 
 - Java 21
 - MySQL 8
@@ -177,11 +177,15 @@ Or run `HospitalManagementSystemApplication.java` as a Java application in Eclip
 
 Application:
 
+```text
 http://localhost:8080
+```
 
 Swagger API documentation:
 
+```text
 http://localhost:8080/swagger-ui/index.html
+```
 
 ## 🧪 Testing
 
@@ -203,7 +207,27 @@ The project includes controller and service tests using JUnit and Mockito.
 
 Swagger UI provides interactive API documentation and allows users to explore and test REST endpoints.
 
+```text
 http://localhost:8080/swagger-ui/index.html
+```
+
+## 📸 Application Screenshots
+
+### 1. Admin Dashboard
+
+![CarePoint Admin Dashboard](screenshots/admin-dashboard.png)
+
+### 2. Patient Management
+
+![CarePoint Patient Management](screenshots/patient-management.png)
+
+### 3. Appointment Management
+
+![CarePoint Appointment Management](screenshots/appointment-management.png)
+
+### 4. Prescription Management
+
+![CarePoint Prescription Management](screenshots/prescription-management.png)
 
 ## 👨‍💻 Developer
 
@@ -221,10 +245,3 @@ This project was developed to strengthen practical knowledge of Java backend dev
 ---
 
 **Developed with Java and Spring Boot.**
----
-
-## 📸 Application Screenshots
-
-### 1. Admin Dashboard
-
-![CarePoint Admin Dashboard](screenshots/admin-dashboard.png)
